@@ -14,7 +14,7 @@ export default function NavBar() {
       <div className="container">
         <Link className="navbar-brand d-flex align-items-center gap-2 fw-semibold" to="/">
           <img
-            src={`${process.env.PUBLIC_URL}/pictures/icon.jpg`}
+            src={`${import.meta.env.BASE_URL}pictures/icon.jpg`}
             alt="Site logo"
             style={{ height: 40, width: 'auto' }}
           />

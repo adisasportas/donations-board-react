@@ -26,19 +26,19 @@ Donations are kept in the browser (`localStorage`), so the board works without a
 
 ## Tech stack
 
-React, React Router 6, Bootstrap 5.
+React 18, React Router 7, Bootstrap 5, Vite, Vitest and Testing Library.
 
 ## Getting started
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
-The app opens at http://localhost:3000.
+Requires Node.js 20.19 or newer. The app opens at http://localhost:5173/donations-board-react/.
 
 | Command         | What it does                 |
 | --------------- | ---------------------------- |
-| `npm start`     | Run in development mode      |
+| `npm run dev`   | Run in development mode      |
 | `npm test`      | Run the tests                |
 | `npm run build` | Production build in `build/` |
