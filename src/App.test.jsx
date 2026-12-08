@@ -2,6 +2,8 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import NavBar from './components/navbar/NavBar';
 import Footer from './components/footer/Footer';
+import App from './App';
+import { filterDonations, validateDonation } from './utils/donations';
 
 test('navbar links point to existing routes and logo loads from public/pictures', () => {
   render(
@@ -11,7 +13,9 @@ test('navbar links point to existing routes and logo loads from public/pictures'
   );
   expect(screen.getByText('Add Donation').getAttribute('href')).toBe('/Add_Donation');
   expect(screen.getByText('Donations Search').getAttribute('href')).toBe('/Donations_Search');
-  expect(screen.getByAltText('Site logo').getAttribute('src')).toBe('/pictures/icon.jpg');
+  expect(screen.getByAltText('Site logo').getAttribute('src')).toBe(
+    `${import.meta.env.BASE_URL}pictures/icon.jpg`
+  );
   expect(screen.getByAltText('Site logo').closest('a').getAttribute('href')).toBe('/');
 });
 
@@ -21,9 +25,6 @@ test('footer shows the current year', () => {
 });
 
 describe('donations flow', () => {
-  const App = require('./App').default;
-  const { filterDonations, validateDonation } = require('./utils/donations');
-
   beforeEach(() => localStorage.clear());
 
   test('add a donation and find it in search', () => {
