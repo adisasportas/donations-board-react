@@ -1,63 +1,35 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import './NavBar.css';
+import { Link, NavLink } from 'react-router-dom';
+
+const LINKS = [
+  { to: '/', label: 'Home Page', end: true },
+  { to: '/Add_Donation', label: 'Add Donation' },
+  { to: '/Donations_Search', label: 'Donations Search' },
+  { to: '/About_Me', label: 'About Me' },
+  { to: '/Connect_Us', label: 'Contact Us' },
+];
 
 export default function NavBar() {
-  const [currentTime, setCurrentTime] = useState(new Date().toLocaleTimeString());
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date().toLocaleTimeString());
-    }, 1000);
-
-    return () => {
-      clearInterval(timer);
-    };
-  }, []);
-
   return (
-    <div>
-      <nav className="navbar">
-        <div className="time">
-          <span className="current-time">{currentTime}</span>
-        </div>
-        <ul className="nav-menu">
-          <li className="Home_Page_nav-item">
-            <Link to="/" className="nav-link">
-              Home Page
-            </Link>
-          </li>
-          <li className="About_Me_nav-item">
-            <Link to="/About_Me" className="nav-link">
-              About Me
-            </Link>
-          </li>
-          <li className="icon_nav-item">
-            <Link to="/">
-              <img
-                src={`${process.env.PUBLIC_URL}/pictures/icon.jpg`}
-                alt="Site logo"
-                style={{ width: '100px', height: 'auto' }}
-              />
-            </Link>
-          </li>
-          <li className="Add_Donation_nav-item">
-            <Link to="/Add_Donation" className="nav-link">
-              Add Donation
-            </Link>
-          </li>
-          <li className="Donations_Search_nav-item">
-            <Link to="/Donations_Search" className="nav-link">
-              Donations Search
-            </Link>
-          </li>
-          <li className="ConnectUs-nav-item">
-            <Link to="/Connect_Us" className="nav-link">
-              Contact Us
-            </Link>
-          </li>
+    <nav className="navbar navbar-expand bg-white border-bottom shadow-sm mb-3">
+      <div className="container">
+        <Link className="navbar-brand d-flex align-items-center gap-2 fw-semibold" to="/">
+          <img
+            src={`${process.env.PUBLIC_URL}/pictures/icon.jpg`}
+            alt="Site logo"
+            style={{ height: 40, width: 'auto' }}
+          />
+          Donations Board
+        </Link>
+        <ul className="navbar-nav ms-auto flex-wrap">
+          {LINKS.map(({ to, label, end }) => (
+            <li className="nav-item" key={to}>
+              <NavLink to={to} end={end} className="nav-link">
+                {label}
+              </NavLink>
+            </li>
+          ))}
         </ul>
-      </nav>
-    </div>
+      </div>
+    </nav>
   );
 }
