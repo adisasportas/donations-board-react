@@ -19,7 +19,6 @@ root.render(
   
   <BrowserRouter>
   <NavBar />
-  <Footer />
     {/* Add array of routes, each route will tell which component to render
   in a certain path */}
     <Routes>
@@ -33,8 +32,8 @@ root.render(
         element={<h3 className="Eror_Page">404 - page not found!</h3>}
         />
     </Routes>
-  </BrowserRouter>,
-  document.getElementById("root")
+    <Footer />
+  </BrowserRouter>
 );
 
 
