@@ -35,7 +35,7 @@ export default function NavBar() {
           <li className="icon_nav-item">
             <Link to="/">
               <img
-                src="/pictures/icon.jpg"
+                src={`${process.env.PUBLIC_URL}/pictures/icon.jpg`}
                 alt="Site logo"
                 style={{ width: '100px', height: 'auto' }}
               />
